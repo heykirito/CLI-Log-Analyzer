@@ -1,1 +1,1 @@
-# Simple cli log analyzer
+# Simple CLI Log Analyzer
