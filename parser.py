@@ -1,6 +1,6 @@
 from collections import Counter
 
-def parse_log_lines(filepath):
+def parse_log_file(filepath):
     total_lines = 0
     error_count = 0
     ip_counter = Counter()
@@ -23,4 +23,13 @@ def parse_log_lines(filepath):
                         if status >= 400:
                             error_count += 1
                         break
+    except FileNotFoundError:
+        print("File not found", filepath)
+        exit(1)
 
+    return {
+        "total_lines": total_lines,
+        "unique_ips": len(ip_counter),
+        "error_count":error_count,
+        "ip_counter":ip_counter,
+    }

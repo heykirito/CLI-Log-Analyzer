@@ -5,12 +5,12 @@ from stats import print_stats
 
 
 def main():
-    parser = argparse.ArguementParser(description="Log Analyzer Tool")
-    parser.add_argument("--file", required=True, help="Path to log file")
-    parser.add_argument("--top", type=int, default=5, help="Top 5 frequent IPs")
+    arg_parser = argparse.ArgumentParser(description="Log Analyzer Tool")
+    arg_parser.add_argument("--file", required=True, help="Path to log file")
+    arg_parser.add_argument("--top", type=int, default=5, help="Top 5 frequent IPs")
 
-    args = parser.parse_args()
-    stats = parse_;parse_log_file(args.file)
+    args = arg_parser.parse_args()
+    stats = parse_log_file(args.file)
     print_stats(stats, args.top)
 
 
